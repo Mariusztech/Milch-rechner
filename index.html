@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milch Rechner</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 20px;
+        }
+        input, select, button {
+            font-size: 18px;
+            padding: 10px;
+            margin: 10px;
+            width: 80%;
+    				}
+    </style>
+</head>
+<body>
+
+<h2>Milch Tank Rechner</h2>
+
+<select id="anlage">
+    <option value="0.70">Beide Anlage</option>
+    <option value="0.33">Anlage I</option>
+    <option value="0.3667">Anlage II</option>
+</select>
+
+<br>
+
+<input type="number" id="milch" placeholder="m3 Milch">
+
+<br>
+
+<button onclick="rechnen()">Berechnen</button>
+
+<p id="result"></p>
+
+<script>
+function rechnen() {
+    let rate = parseFloat(document.getElementById("anlage").value);
+    let milch = parseFloat(document.getElementById("milch").value);
+
+    let minutes = milch / rate;
+
+    let hours = Math.floor(minutes / 60);
+    let mins = Math.floor(minutes % 60);
+
+    let now = new Date();
+    let future = new Date(now.getTime() + minutes * 60000);
+
+    document.getElementById("result").innerHTML =
+        "Noch: " + hours + "h " + mins + "min<br>" +
+        "Leer um: " + future.toLocaleString();
+}
+</script>
+
+</body>
+</html>
